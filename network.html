@@ -1,0 +1,84 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الشبكات ببساطة | Networks Made Simple</title>
+<meta name="claude:search" content="A bilingual Arabic and English study site explaining computer networks: transmission media, security, client/server, protocols, signals and performance. Readers switch language and read short cards with simple diagrams.">
+<style>
+:root{color-scheme:light;--bg:#f4f5fb;--card:#fff;--ink:#1d2038;--mut:#5b5f7e;--a:#4f55c4;--s:#e8e9fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#11131f;--card:#1b1e30;--ink:#eceefa;--mut:#a9adc9;--a:#989dff;--s:#282c4a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#11131f;--card:#1b1e30;--ink:#eceefa;--mut:#a9adc9;--a:#989dff;--s:#282c4a}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 system-ui,"Segoe UI",Tahoma,sans-serif}
+main{max-width:760px;margin:auto;padding:16px}h1{margin:8px 0}h2{color:var(--a);margin:32px 0 8px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:6px 0}
+button{font:inherit;border:0;border-radius:20px;padding:4px 14px;background:var(--s);color:var(--ink);white-space:nowrap}
+button.on{background:var(--a);color:var(--bg)}
+article,figure{background:var(--card);border-radius:14px;padding:12px 16px;margin:10px 0}
+h3{margin:0;font-size:1.05rem}p{margin:4px 0}.en{direction:ltr;text-align:left;color:var(--mut)}
+svg{width:100%;height:auto;direction:ltr}svg text{fill:var(--ink);font-size:13px;text-anchor:middle}
+.ar-only .en,.en-only .ar{display:none}
+</style></head><body><main>
+<h1><span class="ar">الشبكات ببساطة</span><div class="en">Networks Made Simple</div></h1>
+<nav id="lang"></nav><nav id="tabs"></nav><div id="out" aria-live="polite"></div></main>
+<script>
+const box=(x,y,t,w=90)=>`<rect x="${x-w/2}" y="${y-18}" width="${w}" height="36" rx="8" fill="var(--s)" stroke="var(--a)"/><text x="${x}" y="${y+4}">${t}</text>`;
+const line=(a,b,c,d,x='')=>`<path d="M${a} ${b}L${c} ${d}" stroke="var(--a)" stroke-width="2" fill="none" ${x}/>`;
+const txt=(x,y,t)=>`<text x="${x}" y="${y}">${t}</text>`;
+const svg=(h,b)=>`<svg viewBox="0 0 360 ${h}" role="img">${b}</svg>`;
+const wave=(y,f)=>{let d='';for(let x=0;x<=320;x++){const[a,p]=f(Math.floor(x/80),x);d+=(x?'L':'M')+(x+20)+' '+(y-a*Math.sin(p))}return`<path d="${d}" fill="none" stroke="var(--a)" stroke-width="2"/>`};
+const bit=[1,0,1,0];
+const S=[
+{t:['وسائط النقل','Media'],
+fig:svg(170,box(180,22,'Media',100)+line(180,40,90,70)+line(180,40,270,70)+box(90,88,'Guided (wired)',150)+box(270,88,'Unguided (wireless)',160)+['Twisted pair','Coaxial','Fiber'].map((t,i)=>box(60+i*120,145,t,110)).join('')+line(90,106,60,127)+line(90,106,180,127)+line(90,106,300,127)),
+c:[
+['الوسط الناقل','Transmission medium','الطريق الذي تمشي فيه الإشارة من المرسل إلى المستقبل: سلكي (موجّه) أو لاسلكي (غير موجّه).','The path a signal takes from sender to receiver: wired (guided) or wireless (unguided).'],
+['الأسلاك المجدولة','Twisted pair (UTP / STP)','سلكان نحاسيان ملتفان لتقليل التشويش. UTP رخيص وسهل ومنفذه RJ45، و STP فيه غلاف معدني: أغلى وأقل تشويشًا.','Two twisted copper wires reduce noise. UTP is cheap, easy and uses RJ45. STP adds a metal shield: costlier, less noise.'],
+['الكيبل المحوري','Coaxial cable','يحمل ترددات أعلى من المجدول، يستخدم في التلفزيون والشبكات القديمة، وموصله BNC.','Carries higher frequencies than twisted pair. Used for cable TV and older LANs, with BNC connectors.'],
+['الألياف البصرية','Optical fiber','تنقل البيانات بالضوء. Single-mode للمسافات الطويلة و Multimode للقصيرة. سريعة ومقاومة للتشويش، لكنها غالية وسهلة الكسر.','Sends data as light. Single-mode for long distance, multimode for short. Fast and noise-resistant, but costly and fragile.'],
+['اللاسلكي','Wireless','موجات راديو أو أشعة تحت الحمراء. مرن وسريع التركيب، لكنه عرضة للتداخل ومداه محدود.','Radio or infrared. Flexible and quick to set up, but open to interference and limited in range.']]},
+{t:['أمن الشبكات','Security'],
+fig:svg(130,box(45,40,'Internet',80)+line(85,40,135,40)+box(175,40,'Firewall',80)+line(215,40,265,40)+box(310,40,'LAN',80)+line(175,58,175,82)+box(175,100,'DMZ (web server)',140)),
+c:[
+['أنواع الهجمات','Attack types','داخلي (من داخل المنظمة) وخارجي. منظّم (محترفون) وغير منظّم (مبتدئون بأدوات جاهزة).','Internal or external. Structured (skilled hackers) or unstructured (beginners with ready tools).'],
+['التهديدات','Threats','حجب الخدمة DoS: تعطيل الخدمة عن أصحابها. التنصّت: التقاط البيانات. الهجوم المادي: قطع كيبل أو إتلاف جهاز.','DoS makes a service unavailable. Eavesdropping captures data. Physical attacks cut cables or damage devices.'],
+['أجهزة الحماية','Firewall, IDS, IPS','الجدار الناري يسمح أو يمنع حسب القواعد. IDS يكتشف ويبلّغ. IPS يكتشف ويمنع.','A firewall allows or blocks by rules. IDS detects and reports. IPS detects and blocks.'],
+['التشفير والعزل','Encryption, DMZ, VLAN','التشفير يجعل الرسالة غير مقروءة لغير المصرّح له. DMZ منطقة معزولة للخوادم العامة. VLAN تقسّم الشبكة منطقيًا.','Encryption hides messages from outsiders. A DMZ isolates public servers. VLANs split a network logically.']]},
+{t:['العميل والخادم','Client/Server'],
+fig:svg(150,box(180,75,'Server',90)+[[50,25],[50,125],[310,25],[310,125]].map(([x,y])=>line(x,y,180,75)+box(x,y,'Client',70)).join('')+box(180,75,'Server',90)),
+c:[
+['الفكرة','The idea','العميل يطلب والخادم يرد، مثل الزبون والنادل. أما Peer-to-Peer فالأجهزة تتبادل مباشرة.','The client asks and the server answers, like a customer and a waiter. In peer-to-peer, devices share directly.'],
+['الويب والبريد','Web and mail servers','خادم الويب يرسل الصفحات، وخادم البريد يخزّن الرسائل ويوزعها.','A web server delivers pages. A mail server stores and delivers email.'],
+['DNS و DHCP','DNS and DHCP','DNS يحوّل اسم الموقع إلى عنوان IP. و DHCP يعطي الأجهزة عناوين IP تلقائيًا.','DNS turns a domain name into an IP address. DHCP hands out IP addresses automatically.'],
+['خوادم أخرى','Other servers','Proxy وسيط يصفّي ويخزّن مؤقتًا. File للملفات، Print للطباعة، Backup للنسخ الاحتياطي، Application لتشغيل التطبيقات.','Proxy filters and caches. File stores files, Print queues jobs, Backup keeps copies, Application runs programs.']]},
+{t:['البروتوكولات','Protocols'],
+fig:svg(130,box(55,65,'Browser',90)+box(305,65,'Web server',90)+line(100,50,260,50)+txt(180,40,'1) GET request →')+line(100,80,260,80)+txt(180,100,'← 2) HTML response')),
+c:[
+['ما هو البروتوكول؟','What is a protocol?','قواعد متفق عليها لتبادل الرسائل: الشكل والسرعة ومعالجة الأخطاء والفقد، مثل آداب المحادثة.','Agreed rules for exchanging messages: format, speed, errors and loss, like conversation etiquette.'],
+['HTTP و HTTPS','HTTP / HTTPS','لتصفح الويب. GET يطلب، POST يرسل بيانات، PUT يرفع ملفًا. HTTP غير آمن، و HTTPS مشفّر.','For the web. GET requests, POST sends data, PUT uploads. HTTP is not secure; HTTPS is encrypted.'],
+['البريد','SMTP and POP','SMTP لإرسال البريد وتمريره، و POP لاستلامه.','SMTP sends and forwards email. POP retrieves it.'],
+['نقل الملفات','FTP','لرفع الملفات وتنزيلها. المنفذ 21 للتحكم و 20 للبيانات.','Uploads and downloads files. Port 21 for control, port 20 for data.'],
+['التحكم عن بعد','Telnet and SSH','Telnet يدير جهازًا بعيدًا بالأوامر دون تشفير. SSH بديله الآمن.','Telnet controls a remote device by commands, unencrypted. SSH is the secure option.']]},
+{t:['الإشارات','Signals'],
+fig:svg(250,txt(180,14,'Bits: 1   0   1   0')+txt(180,34,'ASK (amplitude)')+wave(62,(i,x)=>[bit[i]?22:8,x*Math.PI/10])+txt(180,104,'FSK (frequency)')+wave(134,(i,x)=>[20,x*Math.PI/(bit[i]?10:20)])+txt(180,180,'PSK (phase: flips on 1)')+wave(212,(i,x)=>[20,x*Math.PI/20+([1,1,0,0][i]?Math.PI:0)])),
+c:[
+['تناظرية ورقمية','Analog vs digital','التناظرية متصلة وناعمة، والرقمية متقطعة بقيم محددة.','Analog is continuous and smooth. Digital jumps between fixed values.'],
+['خصائص الموجة','Wave properties','السعة: ارتفاعها. التردد: عدد الدورات في الثانية (Hz). الطور: نقطة بدايتها بالدرجات. الطول الموجي: المسافة بين قمتين.','Amplitude: height. Frequency: cycles per second (Hz). Phase: starting angle. Wavelength: peak-to-peak distance.'],
+['طرق التعديل','Keying (modulation)','نغيّر الموجة الحاملة لتمثل 0 و 1: ASK بالسعة (تتأثر بالتشويش)، FSK بالتردد، PSK بالطور (شائعة في Wi-Fi). بأربعة أطوار يحمل كل رمز 2 بت.','We change a carrier wave to mean 0 or 1: ASK by amplitude (noise-prone), FSK by frequency, PSK by phase (common in Wi-Fi). Four phases carry 2 bits per symbol.']]},
+{t:['الأداء','Performance'],
+fig:svg(120,txt(180,18,'Low jitter: steady gaps')+[0,1,2,3,4].map(i=>box(50+i*65,45,i+1,30)).join('')+txt(180,82,'High jitter: uneven gaps')+[40,75,180,215,320].map((x,i)=>box(x,105,i+1,30)).join('')),
+c:[
+['التأخير والتذبذب','Delay and jitter','التأخير: وقت وصول البيانات. التذبذب: تغيّر هذا الوقت، ويضر الصوت والفيديو.','Delay is how long data takes. Jitter is variation in delay, which hurts voice and video.'],
+['الفقد والإنتاجية','Packet loss and throughput','الفقد: حزم لا تصل. الإنتاجية: ما يصل فعليًا في الثانية.','Loss is packets that never arrive. Throughput is what actually gets through per second.'],
+['معادلات مهمة','Key formulas','استغلال السعة = الإنتاجية ÷ السعة (70 من 100 ميجابت = 70%). التوفر = وقت التشغيل ÷ الوقت الكلي.','Utilization = throughput ÷ capacity (70 of 100 Mbit/s = 70%). Availability = uptime ÷ total time.'],
+['QoS و SLA','QoS and SLA','QoS تعطي أولوية للبيانات الحساسة. SLA اتفاقية تحدد مستوى الخدمة بين المزوّد والعميل.','QoS prioritizes sensitive traffic. An SLA is the provider’s agreed service level.'],
+['أدوات القياس','ping and traceroute','ping يفحص الاتصال وزمن الذهاب والعودة. traceroute يعرض المسار وتأخير كل محطة.','ping checks reachability and round-trip time. traceroute shows each hop and its delay.']]}];
+let cur=0,lang=0;
+const $=id=>document.getElementById(id);
+const nav=(el,names,on,set)=>{el.innerHTML='';names.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.className=i==on?'on':'';b.onclick=()=>{set(i);draw()};el.append(b)})};
+function draw(){
+document.body.className=['','ar-only','en-only'][lang];
+nav($('lang'),['عربي + EN','عربي','English'],lang,i=>lang=i);
+nav($('tabs'),S.map(s=>lang==2?s.t[1]:s.t[0]),cur,i=>cur=i);
+const s=S[cur];
+$('out').innerHTML=`<h2><span class="ar">${s.t[0]}</span><div class="en">${s.t[1]}</div></h2><figure>${s.fig}</figure>`+s.c.map(c=>`<article><div class="ar"><h3>${c[0]}</h3><p>${c[2]}</p></div><div class="en"><h3>${c[1]}</h3><p>${c[3]}</p></div></article>`).join('');
+}
+draw();
+</script></body></html>
