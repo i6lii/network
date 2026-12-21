@@ -2,6 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>الشبكات ببساطة | Networks Made Simple</title>
 <meta name="claude:search" content="A bilingual Arabic and English study site explaining computer networks: transmission media, security, client/server, protocols, signals and performance. Readers switch language and read short cards with simple diagrams.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f4f5fb;--card:#fff;--ink:#1d2038;--mut:#5b5f7e;--a:#4f55c4;--s:#e8e9fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#11131f;--card:#1b1e30;--ink:#eceefa;--mut:#a9adc9;--a:#989dff;--s:#282c4a}}
@@ -15,8 +16,21 @@ article,figure{background:var(--card);border-radius:14px;padding:12px 16px;margi
 h3{margin:0;font-size:1.05rem}p{margin:4px 0}.en{direction:ltr;text-align:left;color:var(--mut)}
 svg{width:100%;height:auto;direction:ltr}svg text{fill:var(--ink);font-size:13px;text-anchor:middle}
 .ar-only .en,.en-only .ar{display:none}
+
+body{font-family:"IBM Plex Sans Arabic",system-ui,Tahoma,sans-serif}
+header{background:#14213d;color:#fff;border-radius:18px;padding:20px}header .en{color:#c5cbe8}header h1{font-size:2rem;margin:0}header svg{margin-top:8px}
+#tabs{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:2}
+#tabs button.on{background:var(--w);color:#fff}
+h2{color:var(--ink);border-bottom:6px solid var(--w)}
+article{border-inline-start:6px solid var(--w)}figure{margin-inline:0}
+.ex{background:var(--s);border-radius:8px;padding:6px 10px;margin-top:8px}
+.tb{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--card)}td,th{border:1px solid var(--s);padding:6px;text-align:center}
+details{background:var(--card);border-radius:10px;padding:10px;margin:8px 0}summary{cursor:pointer;font-weight:700}
+.q{background:var(--card);border-radius:10px;padding:8px;margin:8px 0}
+.q button{display:block;width:100%;white-space:normal;margin:5px 0;border-radius:8px;text-align:start}
+.q button.ok{background:#1f7a4d;color:#fff}.q button.no{background:#b3263e;color:#fff}
 </style></head><body><main>
-<h1><span class="ar">الشبكات ببساطة</span><div class="en">Networks Made Simple</div></h1>
+<header><h1 class="ar">الشبكات ببساطة</h1><h1 class="en">Networks Made Simple</h1><p class="ar">كل مفهوم مع شرح ومثال من الحياة، وأسئلة آخر كل قسم.</p><p class="en">Every concept with an explanation, an example and a self-test.</p><svg viewBox="0 0 320 30" aria-hidden="true"><path d="M0 5C40 5 40 25 80 25S120 5 160 5S200 25 240 25S280 5 320 5" fill="none" stroke="#f28c28" stroke-width="5"/><path d="M0 25C40 25 40 5 80 5S120 25 160 25S200 5 240 5S280 25 320 25" fill="none" stroke="#2fbf71" stroke-width="5"/></svg></header>
 <nav id="lang"></nav><nav id="tabs"></nav><div id="out" aria-live="polite"></div></main>
 <script>
 const box=(x,y,t,w=90)=>`<rect x="${x-w/2}" y="${y-18}" width="${w}" height="36" rx="8" fill="var(--s)" stroke="var(--a)"/><text x="${x}" y="${y+4}">${t}</text>`;
@@ -70,6 +84,79 @@ c:[
 ['معادلات مهمة','Key formulas','استغلال السعة = الإنتاجية ÷ السعة (70 من 100 ميجابت = 70%). التوفر = وقت التشغيل ÷ الوقت الكلي.','Utilization = throughput ÷ capacity (70 of 100 Mbit/s = 70%). Availability = uptime ÷ total time.'],
 ['QoS و SLA','QoS and SLA','QoS تعطي أولوية للبيانات الحساسة. SLA اتفاقية تحدد مستوى الخدمة بين المزوّد والعميل.','QoS prioritizes sensitive traffic. An SLA is the provider’s agreed service level.'],
 ['أدوات القياس','ping and traceroute','ping يفحص الاتصال وزمن الذهاب والعودة. traceroute يعرض المسار وتأخير كل محطة.','ping checks reachability and round-trip time. traceroute shows each hop and its delay.']]}];
+
+const P=(a,b)=>[a,b];
+// examples, one per existing card
+const E=[
+[P('صوتك في المكالمة يتحول لإشارة تنتقل في سلك أو في الهواء.','Your voice on a call becomes a signal in a wire or through the air.'),P('الكيبل من الراوتر إلى الكمبيوتر غالبًا UTP.','The cable from router to PC is usually UTP.'),P('سلك الدش الذي يدخل الرسيفر.','The satellite dish cable going into the receiver.'),P('الكيابل البحرية التي تربط القارات.','Undersea cables linking continents.'),P('Wi-Fi والبلوتوث والريموت (أشعة تحت الحمراء).','Wi-Fi, Bluetooth and a TV remote (infrared).')],
+[P('موظف يسرّب ملفات = هجوم داخلي.','An employee leaking files is an internal attack.'),P('آلاف الأجهزة تغرق موقعًا بالطلبات فيتوقف.','Thousands of devices flood a site until it stops.'),P('كاميرا ترى متسللًا وتنبّهك (IDS)، وحارس يمنعه (IPS).','A camera that alerts you is like IDS; a guard who stops the intruder is like IPS.'),P('كلمة Mohammed تظهر للمتنصّت رموزًا غير مفهومة.','“Mohammed” looks like random symbols to an eavesdropper.')],
+[P('تطبيق الطقس (عميل) يطلب من خادم الشركة.','A weather app (client) asks the company’s server.'),P('فتح صفحة = خادم ويب، وفتح صندوق الوارد = خادم بريد.','Opening a page uses a web server; your inbox uses a mail server.'),P('تكتب www.example.com فيرجع DNS رقمًا مثل 198.105.232.4.','Type www.example.com and DNS returns a number like 198.105.232.4.'),P('طابعة واحدة في المعمل يطبع عليها الجميع بالدور.','One lab printer that everyone queues for.')],
+[P('“السلام عليكم” ثم “وعليكم السلام” قبل الكلام.','A greeting and reply before talking.'),P('في http://www.cisco.com/web-server.htm: البروتوكول http، الخادم www.cisco.com، الملف web-server.htm.','In http://www.cisco.com/web-server.htm: scheme http, server www.cisco.com, file web-server.htm.'),P('ترسل بـ SMTP وصديقك يستلم بـ POP.','You send with SMTP; your friend receives with POP.'),P('مبرمج يرفع ملفات موقعه إلى الخادم.','A developer uploading website files.'),P('مهندس يضبط راوترًا في مدينة أخرى بـ SSH.','An engineer configuring a router in another city over SSH.')],
+[P('عقرب الساعة المتحرك بنعومة تناظري، والساعة الرقمية رقمية.','A sweeping clock hand is analog; a digital clock is digital.'),P('50 Hz تعني 50 دورة في الثانية.','50 Hz means 50 cycles per second.'),P('حرف K بنظام ASCII هو 01001011، وكل بت يغيّر الموجة. مثلها AM و FM في الراديو.','ASCII K is 01001011 and each bit shapes the wave. Radio AM and FM work similarly.')],
+[P('صوت متقطع في المكالمة سببه التذبذب (المقبول 20–30ms).','Choppy call audio comes from jitter (20–30 ms is tolerable).'),P('أرسلت 100 حزمة ووصلت 99: الفقد 1%.','Send 100 packets, 99 arrive: 1% loss.'),P('توفر 99.9% يعني توقفًا يقارب 8.8 ساعة في السنة.','99.9% availability means about 8.8 hours of downtime a year.'),P('المكالمة تمر قبل تحميل الملفات.','A voice call goes ahead of a file download.'),P('ping 8.8.8.8 يعطيك الزمن ونسبة الفقد.','ping 8.8.8.8 shows time and loss.')]];
+const C=(i,...c)=>{S[i].c.push(c.slice(0,4));E[i].push(P(c[4],c[5]))};
+C(0,'تركيب الليف','Fiber construction','قلب (core) يمر فيه الضوء، وحوله cladding يعكسه للداخل، ثم طبقة حماية وغلاف. المصدر LED أو ليزر، والمستقبل photodiode.','Light travels in the core; the cladding reflects it back in; buffer and jacket protect it. An LED or laser sends, a photodiode receives.','مثل مرآة أنبوبية يرتد فيها الضوء حتى النهاية.','Like a mirrored tube that bounces light to the end.');
+C(0,'كيف تختار؟','Choosing a medium','حسب المسافة والسعة والموثوقية والتكلفة.','By distance, bandwidth, reliability and cost.','بين فرعي بنك: ألياف. داخل المكتب: UTP. للضيوف: Wi-Fi.','Between bank branches: fiber. Inside an office: UTP. Guests: Wi-Fi.');
+C(1,'ما أمن الشبكات؟','What is network security?','سياسات وإجراءات تمنع وتراقب الدخول غير المصرّح وسوء الاستخدام والتعديل.','Policies that prevent and monitor unauthorized access, misuse and changes.','كلمة مرور للشبكة وصلاحيات لكل موظف.','A network password and per-employee permissions.');
+C(3,'DHCP خطوة بخطوة','DHCP step by step','الجهاز يبحث، الخادم يعرض عنوانًا، الجهاز يطلبه، الخادم يؤكد (DORA).','Discover, Offer, Request, Acknowledge (DORA).','تدخل المقهى فيحصل جوالك على IP دون أي إعداد.','Your phone gets an IP at a café with no setup.');
+C(5,'مكونات التأخير','Parts of delay','تأخير الانتشار (المسافة)، والإرسال (دفع البتات للوسط)، والمعالجة والانتظار في الأجهزة.','Propagation (distance), serialization (putting bits on the wire), processing and queuing.','1000 كم في الألياف ≈ 5ms انتشار.','1000 km of fiber is about 5 ms of propagation.');
+const T=(head,rows)=>`<div class="tb"><table dir="ltr"><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.split('|').map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const X={0:T(['UTP Cat','Data rate','Use'],['1|< 100 kbps|Telephone','3|10 Mbps|LAN','5|100 Mbps|LAN','5e|1 Gbps|LAN','6|1 Gbps (10 Gbps short runs)|LAN']),3:T(['Protocol','Port','Job'],['HTTP / HTTPS|80 / 443|Web','FTP|20, 21|Files','SSH / Telnet|22 / 23|Remote','SMTP / POP3|25 / 110|Mail','DNS|53|Names','DHCP|67, 68|IP addresses']),5:T(['Sprintlink SLA','Delay','Loss','Availability','Jitter'],['North America|55 ms|0.3%|99.9%|2 ms','Europe|44 ms|0.3%|99.9%|2 ms','Asia|105 ms|0.3%|99.9%|2 ms'])};
+const Q=[
+[['أي وسط لا يتأثر بالتشويش الكهربائي؟ / Which medium ignores electrical noise?','الألياف البصرية / Optical fiber'],['ما موصل UTP؟ / UTP connector?','RJ45']],
+[['ما الفرق بين IDS و IPS؟ / IDS vs IPS?','IDS يبلّغ، IPS يمنع / IDS reports, IPS blocks'],['أين نضع خادم الويب العام؟ / Where does a public web server go?','DMZ']],
+[['من يحوّل الاسم إلى IP؟ / Who turns names into IPs?','DNS'],['من يوزع عناوين IP؟ / Who assigns IPs?','DHCP']],
+[['أي منفذ لبيانات FTP؟ / FTP data port?','20'],['البديل الآمن لـ Telnet؟ / Secure alternative to Telnet?','SSH']],
+[['أي طريقة أكثر تأثرًا بالتشويش؟ / Most noise-prone keying?','ASK'],['كم بت في الرمز بأربعة أطوار؟ / Bits per symbol with 4 phases?','2']],
+[['الإنتاجية 40 والسعة 100 Mbit/s، ما الاستغلال؟ / Throughput 40 of 100 Mbit/s: utilization?','40%'],['أداة تعرض المسار؟ / Tool that shows the path?','traceroute']]];
+const W=['#d9731a','#c2334d','#1f8a55','#2f6fd0','#8a4fbf','#8b5e3c'];
+
+// "question AR~question EN~correct~wrong~wrong"
+const M=[
+['ما المقصود بالوسط الناقل؟~What is a transmission medium?~The path from sender to receiver~A type of software~An IP address',
+'ما فائدة التفاف السلكين؟~Why are the wires twisted?~To reduce noise and crosstalk~To add colour~To send light',
+'ما موصل الكيبل المحوري؟~Which connector does coaxial cable use?~BNC~RJ45~SC',
+'أي ليف يناسب المسافات الطويلة؟~Which fiber suits long distances?~Single-mode~Multimode~Coaxial',
+'أي التالي من عيوب اللاسلكي؟~Which is a disadvantage of wireless?~Interference~Needs cables~No mobility',
+'أي جزء يمر فيه الضوء؟~Which part carries the light?~Core~Cladding~Jacket',
+'ما الأنسب لربط فرعين متباعدين؟~Best link between two distant branches?~Optical fiber~UTP~Infrared'],
+['موظف يعطل نظام شركته. ما نوع الهجوم؟~An employee disrupts the company system. Attack type?~Internal~External~Physical',
+'التقاط البيانات المارة في الشبكة يسمى:~Capturing data passing on a network is:~Eavesdropping~Encryption~Backup',
+'أي جهاز يكتشف الهجوم ويمنعه؟~Which detects and blocks an attack?~IPS~IDS~Switch',
+'ما فائدة DMZ؟~What is a DMZ for?~Isolating public servers from the LAN~Speeding up Wi-Fi~Assigning IPs',
+'هدف أمن الشبكات:~Network security aims to:~Prevent unauthorized access~Raise cable bandwidth~Print files'],
+['في Client/Server من يقدم الخدمة؟~In client/server, who provides the service?~Server~Client~Cable',
+'أي خادم يرسل صفحات المواقع؟~Which server delivers web pages?~Web server~Print server~DHCP server',
+'ما وظيفة DNS؟~What does DNS do?~Turns domain names into IPs~Assigns IPs automatically~Encrypts email',
+'أي خادم يعمل وسيطًا ويصفي الطلبات؟~Which server is a filtering intermediary?~Proxy~File~Backup'],
+['البروتوكول هو:~A protocol is:~A set of communication rules~A network cable~A computer',
+'أي رسالة HTTP تطلب صفحة؟~Which HTTP message requests a page?~GET~PUT~POP',
+'أي بروتوكول يرسل البريد؟~Which protocol sends email?~SMTP~POP~FTP',
+'منفذ التحكم في FTP:~FTP control port:~21~20~80',
+'أي منها مشفر؟~Which one is encrypted?~SSH~Telnet~HTTP',
+'ما ترتيب خطوات DHCP؟~Correct DHCP order?~Discover, Offer, Request, Ack~Offer, Discover, Ack, Request~Request, Discover, Offer, Ack'],
+['الإشارة الرقمية:~A digital signal is:~Discrete~Continuous~Always light',
+'وحدة قياس التردد:~Unit of frequency:~Hertz~Volt~Degree',
+'في FSK ما الذي يتغير؟~What changes in FSK?~Frequency~Amplitude~Phase'],
+['تغيّر التأخير يسمى:~Variation in delay is called:~Jitter~Throughput~Availability',
+'ما الإنتاجية؟~What is throughput?~Data actually delivered per second~Lost packets~Cable length',
+'إنتاجية 70 وسعة 100، الاستغلال:~Throughput 70, capacity 100. Utilization?~70%~30%~170%',
+'SLA هي:~An SLA is:~A service agreement with the provider~A cable type~A routing tool',
+'أي أداة تعرض كل محطة في المسار؟~Which tool shows every hop?~traceroute~ping~FTP',
+'تأخير الانتشار يعتمد أساسًا على:~Propagation delay depends mainly on:~Distance~Packet colour~Screen size']];
+const T2=[
+['أي وسط لا يتأثر بالتشويش الكهربائي؟~Which medium ignores electrical noise?~Optical fiber~UTP~Coaxial','ما موصل UTP؟~UTP connector?~RJ45~BNC~ST'],
+['IDS يختلف عن IPS بأنه:~Unlike IPS, an IDS:~Only detects and reports~Blocks traffic~Encrypts data','أين نضع خادم الويب العام؟~Where does a public web server go?~DMZ~Inside the LAN~On a client'],
+['من يحول الاسم إلى IP؟~Who turns names into IPs?~DNS~DHCP~FTP','من يوزع عناوين IP؟~Who assigns IPs?~DHCP~DNS~SMTP'],
+['منفذ بيانات FTP:~FTP data port:~20~21~25','البديل الآمن لـ Telnet:~Secure alternative to Telnet:~SSH~FTP~POP'],
+['الأكثر تأثرًا بالتشويش:~Most noise-prone keying:~ASK~FSK~PSK','بأربعة أطوار، كم بت لكل رمز؟~Bits per symbol with 4 phases?~2~4~1'],
+['إنتاجية 40 من 100 Mbit/s، الاستغلال:~40 of 100 Mbit/s. Utilization?~40%~60%~140%','أداة تعرض المسار:~Tool that shows the path:~traceroute~Telnet~DNS']];
+function mcq(s,n){const[a,e,...o]=s.split('~'),k=n%o.length,r=o.map((_,i)=>o[(i+k)%o.length]);
+return `<div class="q"><p class="ar">${a}</p><p class="en">${e}</p>${r.map(x=>`<button data-c="${x===o[0]?1:0}" dir="auto">${x}</button>`).join('')}<p role="status" dir="auto"></p></div>`}
+document.addEventListener('click',ev=>{const b=ev.target.closest('.q button');if(!b)return;const q=b.parentNode;
+q.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.c=='1')x.classList.add('ok')});
+if(b.dataset.c!='1')b.classList.add('no');
+q.querySelector('[role=status]').textContent=b.dataset.c=='1'?'✓ صحيح / Correct':'✗ خطأ / Wrong (الصحيح بالأخضر)'});
 let cur=0,lang=0;
 const $=id=>document.getElementById(id);
 const nav=(el,names,on,set)=>{el.innerHTML='';names.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.className=i==on?'on':'';b.onclick=()=>{set(i);draw()};el.append(b)})};
@@ -78,7 +165,8 @@ document.body.className=['','ar-only','en-only'][lang];
 nav($('lang'),['عربي + EN','عربي','English'],lang,i=>lang=i);
 nav($('tabs'),S.map(s=>lang==2?s.t[1]:s.t[0]),cur,i=>cur=i);
 const s=S[cur];
-$('out').innerHTML=`<h2><span class="ar">${s.t[0]}</span><div class="en">${s.t[1]}</div></h2><figure>${s.fig}</figure>`+s.c.map(c=>`<article><div class="ar"><h3>${c[0]}</h3><p>${c[2]}</p></div><div class="en"><h3>${c[1]}</h3><p>${c[3]}</p></div></article>`).join('');
+document.body.style.setProperty('--w',W[cur]);
+$('out').innerHTML=`<h2><span class="ar">${s.t[0]}</span><div class="en">${s.t[1]}</div></h2><figure>${s.fig}</figure>`+s.c.map((c,i)=>`<article><div class="ar"><h3>${c[0]}</h3><p>${c[2]}</p><p class="ex"><b>مثال:</b> ${E[cur][i][0]}</p></div><div class="en"><h3>${c[1]}</h3><p>${c[3]}</p><p class="ex"><b>Example:</b> ${E[cur][i][1]}</p></div><details><summary>كيف يجي السؤال؟ / Sample question</summary>${mcq(M[cur][i],i+cur+1)}</details></article>`).join('')+(X[cur]||'')+`<h2><span class="ar">اختبر نفسك</span><div class="en">Test yourself</div></h2>`+T2[cur].map((q,i)=>mcq(q,i+cur)).join('');
 }
 draw();
 </script></body></html>
