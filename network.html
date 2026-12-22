@@ -29,9 +29,10 @@ details{background:var(--card);border-radius:10px;padding:10px;margin:8px 0}summ
 .q{background:var(--card);border-radius:10px;padding:8px;margin:8px 0}
 .q button{display:block;width:100%;white-space:normal;margin:5px 0;border-radius:8px;text-align:start}
 .q button.ok{background:#1f7a4d;color:#fff}.q button.no{background:#b3263e;color:#fff}
+input{display:block;width:100%;box-sizing:border-box;font:inherit;padding:6px;margin:4px 0;border-radius:8px;border:1px solid var(--a);background:var(--bg);color:var(--ink)}
 </style></head><body><main>
 <header><h1 class="ar">الشبكات ببساطة</h1><h1 class="en">Networks Made Simple</h1><p class="ar">كل مفهوم مع شرح ومثال من الحياة، وأسئلة آخر كل قسم.</p><p class="en">Every concept with an explanation, an example and a self-test.</p><svg viewBox="0 0 320 30" aria-hidden="true"><path d="M0 5C40 5 40 25 80 25S120 5 160 5S200 25 240 25S280 5 320 5" fill="none" stroke="#f28c28" stroke-width="5"/><path d="M0 25C40 25 40 5 80 5S120 25 160 25S200 5 240 5S280 25 320 25" fill="none" stroke="#2fbf71" stroke-width="5"/></svg></header>
-<nav id="lang"></nav><nav id="tabs"></nav><div id="out" aria-live="polite"></div></main>
+<nav id="lang"></nav><nav id="pages"></nav><nav id="tabs"></nav><div id="out" aria-live="polite"></div></main>
 <script>
 const box=(x,y,t,w=90)=>`<rect x="${x-w/2}" y="${y-18}" width="${w}" height="36" rx="8" fill="var(--s)" stroke="var(--a)"/><text x="${x}" y="${y+4}">${t}</text>`;
 const line=(a,b,c,d,x='')=>`<path d="M${a} ${b}L${c} ${d}" stroke="var(--a)" stroke-width="2" fill="none" ${x}/>`;
@@ -226,5 +227,84 @@ full(2,[
 ['خادم الطباعة','Print server','يربط الطابعات بالعملاء، يستقبل مهام الطباعة ويضعها في طابور لأنها قد تصل أسرع من قدرة الطابعة.','Connects printers to clients, accepts jobs and queues them, since they can arrive faster than the printer works.','خمس ملفات تنتظر دورها.','Five documents waiting their turn.','لماذا الطابور؟~Why queue jobs?~Jobs arrive faster than printing~To encrypt them~To delete them'],
 ['خادم النسخ الاحتياطي','Backup server','ينسخ ويستعيد الملفات والمجلدات وقواعد البيانات والأقراص لمنع الفقد عند تعطل القرص أو خطأ المستخدم أو الكوارث. ويوجد في Windows Server ميزة Windows Server Backup.','Backs up and restores files, folders, databases and drives against failure, user error or disaster. Windows Server includes Windows Server Backup.','استرجاع ملف انحذف بالخطأ.','Restoring a deleted file.','الهدف منه:~Its purpose is to:~Prevent data loss~Speed printing~Name websites'],
 ['خادم الملفات','File server','مساحة تخزين مشتركة (مستندات، صوت، صور، فيديو، قواعد بيانات). لا ينفذ الحسابات أو برامج العملاء؛ الحساب يتم على أجهزتهم.','Shared storage for documents, audio, images, video and databases. It does not compute or run programs for clients; workstations do that.','مجلد القسم المشترك.','A shared department folder.','أين تتم الحسابات مع خادم الملفات؟~With a file server, computation happens on:~Workstations~The file server~The cable']]);
+
+const AB=`Tx|Transmitter|المرسل
+Rx|Receiver|المستقبل
+UTP|Unshielded Twisted Pair|مجدول غير محمي
+STP|Shielded Twisted Pair|مجدول محمي
+EIA|Electronic Industries Association|منظمة الصناعات الإلكترونية
+RJ|Registered Jack|منفذ مسجل
+BNC|Bayonet Neill-Concelman|موصل الكيبل المحوري
+DSL|Digital Subscriber Line|خط المشترك الرقمي
+LED|Light Emitting Diode|صمام ضوئي
+LAN|Local Area Network|شبكة محلية
+WAN|Wide Area Network|شبكة واسعة
+VLAN|Virtual Local Area Network|شبكة محلية افتراضية
+DMZ|Demilitarized Zone|المنطقة المعزولة
+IDS|Intrusion Detection System|نظام كشف التسلل
+IPS|Intrusion Prevention System|نظام منع التسلل
+VPN|Virtual Private Network|شبكة خاصة افتراضية
+DNS|Domain Name System|نظام أسماء النطاقات
+DHCP|Dynamic Host Configuration Protocol|إعداد العناوين تلقائيًا
+IP|Internet Protocol|بروتوكول الإنترنت
+TCP|Transmission Control Protocol|بروتوكول التحكم بالإرسال
+HTTP|HyperText Transfer Protocol|نقل النص التشعبي
+HTTPS|HyperText Transfer Protocol Secure|نقل النص التشعبي الآمن
+URL|Uniform Resource Locator|عنوان المورد
+URI|Uniform Resource Identifier|معرّف المورد
+SMTP|Simple Mail Transfer Protocol|إرسال البريد
+POP|Post Office Protocol|استلام البريد
+MUA|Mail User Agent|برنامج بريد المستخدم
+MTA|Mail Transfer Agent|وكيل نقل البريد
+MDA|Mail Delivery Agent|وكيل تسليم البريد
+FTP|File Transfer Protocol|نقل الملفات
+VTY|Virtual Terminal|طرفية افتراضية
+CLI|Command Line Interface|واجهة الأوامر
+SSH|Secure Shell|التحكم الآمن عن بعد
+ASK|Amplitude Shift Keying|تعديل السعة
+FSK|Frequency Shift Keying|تعديل التردد
+PSK|Phase Shift Keying|تعديل الطور
+PPS|Packets Per Second|حزم في الثانية
+QoS|Quality of Service|جودة الخدمة
+SLA|Service Level Agreement|اتفاقية مستوى الخدمة
+SNMP|Simple Network Management Protocol|إدارة الشبكة
+ICMP|Internet Control Message Protocol|رسائل التحكم
+RTT|Round Trip Time|زمن الذهاب والعودة
+TTL|Time To Live|عمر الحزمة`.split('\n').map(x=>x.split('|'));
+// [title, header, rows]
+const CMP=[
+['وسائط النقل / Media',['','Twisted pair','Coaxial','Fiber'],['Signal|Electric|Electric|Light','Noise|High (UTP)|Lower|Immune','Cost|Low|Medium|High','Connector|RJ45|BNC|SC, ST, MT-RJ']],
+['سلكي ولاسلكي / Guided vs unguided',['','Guided','Unguided'],['Path|Cable|Air / water','Mobility|No|Yes','Speed|Higher|Lower']],
+['UTP / STP',['','UTP','STP'],['Shield|No|Metal','Cost|Cheaper|Costlier','Noise|More|Less']],
+['Multimode / Single-mode',['','Multimode','Single-mode'],['Rays|Many|One','Distance|Short|Long','Use|LAN, video|Telephony, TV']],
+['LAN / WAN *',['','LAN','WAN'],['Area|Building, campus|Cities, countries','Speed|Higher|Usually lower','Owner|One organization|Service providers','Cost|Lower|Higher']],
+['Client/Server / P2P',['','Client/Server','P2P'],['Control|Central|None','Example|Web, email|File sharing']],
+['البروتوكولات / Protocols',['Protocol','Job','Port *','Secure?'],['HTTP|Web|80|No','HTTPS|Web|443|Yes','FTP|Files|20, 21|No','SMTP|Send mail|25|No by default','POP3|Receive mail|110|No by default','Telnet|Remote CLI|23|No','SSH|Remote CLI|22|Yes']],
+['IDS / IPS',['','IDS','IPS'],['Detects|Yes|Yes','Blocks|No|Yes']],
+['Analog / Digital',['','Analog','Digital'],['Shape|Continuous|Discrete']],
+['ASK / FSK / PSK',['','ASK','FSK','PSK'],['Changes|Amplitude|Frequency|Phase','Note|Noise-prone|Older 802.11|Widely used in 802.11']],
+['ping / traceroute',['','ping','traceroute'],['Shows|Reachability, RTT, loss|Each hop and delay']]];
+// "topic|pros|cons"
+const PC=[
+['UTP|Cheap, easy|Noise','STP|Less noise|Costs more','Coaxial|Faster than UTP|Thick *','Fiber|Very fast, no noise|Expensive, breaks easily','Wireless|No cables|Interference, slower'],
+['Firewall|Blocks bad traffic|Weak against insiders *','IDS|Warns you|Does not block','IPS|Blocks attacks|May block good traffic *','Encryption|Hides data|A bit slower *','DMZ|Protects the LAN|Extra setup *','VLAN|Organized, safe|Needs a router'],
+['Client/Server|Central control *|Server down, all stops *','Peer-to-peer|Simple, cheap *|Less secure *'],
+['Protocols|Devices understand each other|Extra data *'],
+['HTTP|Flexible|Not secure','HTTPS|Secure|A bit heavier *','FTP|Moves files|Not encrypted *','Telnet|Remote control|Not secure','SSH|Secure|Needs setup *'],
+['ASK|Simple *|Noise','FSK|Less noise *|Fast speed is costly','PSK|More bits at once|Complex *'],
+['QoS|Important data first|Hard to set up *','ping|Quick, easy|May be blocked','traceroute|Shows the path|May be blocked']];
+let page=0;
+const lessons=draw;
+draw=function(){
+lessons();
+const star='<p>* معلومة إضافية ليست في السلايدات / Added, not in the slides</p>';
+nav($('pages'),['الدروس','الاختصارات و معانيها','المقارنات','المميزات والعيوب'],page,i=>page=i);
+$('tabs').style.display=page?'none':'';
+if(page==1)$('out').innerHTML='<h2>الاختصارات و معانيها</h2><p>اقرأ، ثم اكتب التسمية تحتها واضغط تحقق.</p>'+AB.map((a,i)=>`<article><h3 dir="ltr">${a[0]} = ${a[1]}</h3><p>${a[2]}</p><label for="a${i}">اكتبها هنا</label><input id="a${i}" dir="ltr" autocomplete="off"><button data-a="${i}">تحقق</button><p role="status" dir="auto"></p></article>`).join('');
+if(page==2)$('out').innerHTML='<h2>المقارنات</h2>'+CMP.map(c=>`<h3 dir="auto">${c[0]}</h3>`+T(c[1],c[2])).join('')+star;
+if(page==3)$('out').innerHTML='<h2>المميزات والعيوب</h2>'+PC.map((g,i)=>`<h3>${S[i].t[0]}</h3>`+g.map(r=>{const[n,p,c]=r.split('|');return `<article><h3 dir="ltr">${n}</h3><p dir="ltr">✅ ${p}</p><p dir="ltr">⚠️ ${c}</p></article>`}).join('')).join('')+star;
+};
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=AB[b.dataset.a],n=s=>s.toLowerCase().replace(/[^a-z]/g,'');
+b.nextElementSibling.textContent=(n($('a'+b.dataset.a).value)==n(a[1])?'✓ صحيح: ':'✗ الإجابة الصحيحة: ')+a[1]});
 draw();
 </script></body></html>
